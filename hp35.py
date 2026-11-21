@@ -68,7 +68,7 @@ class RPNCalculator(QWidget):
         title = QLabel("HP-35")
         title.setAlignment(Qt.AlignCenter)
         title.setFont(QFont("Sans", 14, QFont.Bold))
-        title.setStyleSheet("color: #ffb000;")
+        title.setStyleSheet("color: white;")
         main_layout.addWidget(title)
 
         self.stack_label = QLabel("")
