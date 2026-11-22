@@ -141,12 +141,12 @@ class RPNCalculator(QWidget):
         styles = {
             "digit": (
                 "QPushButton { background: #2b2b2b; color: #eeeeee;"
-                " font-size: 18px; border-radius: 6px; padding: 12px; }"
+                " font-size: 18px; border-radius: 6px; padding: 14px; }"
                 "QPushButton:pressed { background: #444444; }"
             ),
             "op": (
                 "QPushButton { background: #1f4e79; color: #ffffff;"
-                " font-size: 18px; border-radius: 6px; padding: 12px; }"
+                " font-size: 18px; border-radius: 6px; padding: 14px; }"
                 "QPushButton:pressed { background: #2a6aa0; }"
             ),
             "func": (
