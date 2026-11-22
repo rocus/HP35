@@ -102,7 +102,7 @@ class RPNCalculator(QWidget):
             ("log", 0, 1, 1, 1, lambda: self._on_unary("log"), "func"),
             ("ln", 0, 2, 1, 1, lambda: self._on_unary("ln"), "func"),
             ("eˣ", 0, 3, 1, 1, lambda: self._on_unary("exp"), "func"),
-            ("CLx", 0, 4, 1, 1, self._on_clx, "func"),
+            ("CLx", 0, 4, 1, 1, self._on_clx, "op"),
             # Row 1
             ("√x", 1, 0, 1, 1, lambda: self._on_unary("sqrt"), "func"),
             ("arc", 1, 1, 1, 1, self._on_arc, "func"),
@@ -116,10 +116,10 @@ class RPNCalculator(QWidget):
             ("STO", 2, 3, 1, 1, self._on_sto, "func"),
             ("RCL", 2, 4, 1, 1, self._on_rcl, "func"),
             # Row 3
-            ("ENTER", 3, 0, 1, 2, self._on_enter, "enter"),
-            ("CHS", 3, 2, 1, 1, self._on_chs, "func"),
-            ("EEX", 3, 3, 1, 1, self._on_eex, "func"),
-            ("CLR", 3, 4, 1, 1, self._on_clr, "func"),
+            ("ENTER", 3, 0, 1, 2, self._on_enter, "op"),
+            ("CHS", 3, 2, 1, 1, self._on_chs, "op"),
+            ("EEX", 3, 3, 1, 1, self._on_eex, "op"),
+            ("CLR", 3, 4, 1, 1, self._on_clr, "op"),
         ]
 
         bottom_buttons = [
@@ -196,23 +196,6 @@ class RPNCalculator(QWidget):
                 " stop:0 #101010, stop:1 #3a3a3a);"
                 " border-top: 2px solid #050505; border-bottom: 2px solid #9a9a9a;"
                 " border-left: 1px solid #050505; }"
-            ),
-            "enter": (
-                "QPushButton {"
-                " background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
-                " stop:0 #f59e0b, stop:0.12 #d97706, stop:0.5 #b35c00, stop:1 #6b3700);"
-                " color: #ffffff; font-size: 14px;"
-                " border: 1px solid #3d1f00; border-top: 2px solid #fbbf24;"
-                " border-left: 1px solid #e88a10; border-bottom: 2px solid #3d1f00;"
-                " border-radius: 6px; padding: 8px; }"
-                "QPushButton:hover {"
-                " background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
-                " stop:0 #fbbf24, stop:0.12 #e88a10, stop:0.5 #c46a00, stop:1 #7a3f00); }"
-                "QPushButton:pressed {"
-                " background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
-                " stop:0 #4a2600, stop:1 #c46a00);"
-                " border-top: 2px solid #3d1f00; border-bottom: 2px solid #fbbf24;"
-                " border-left: 1px solid #3d1f00; }"
             ),
         }
 
