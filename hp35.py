@@ -88,11 +88,15 @@ class RPNCalculator(QWidget):
         self.display.setMinimumHeight(64)
         main_layout.addWidget(self.display)
 
-        grid = QGridLayout()
-        grid.setSpacing(6)
-        main_layout.addLayout(grid)
+        top_grid = QGridLayout()
+        top_grid.setSpacing(6)
+        main_layout.addLayout(top_grid)
 
-        buttons = [
+        bottom_grid = QGridLayout()
+        bottom_grid.setSpacing(6)
+        main_layout.addLayout(bottom_grid)
+
+        top_buttons = [
             # Row 0
             ("xʸ", 0, 0, 1, 1, lambda: self._on_binary("pow"), "func"),
             ("log", 0, 1, 1, 1, lambda: self._on_unary("log"), "func"),
@@ -116,26 +120,29 @@ class RPNCalculator(QWidget):
             ("CHS", 3, 2, 1, 1, self._on_chs, "func"),
             ("EEX", 3, 3, 1, 1, self._on_eex, "func"),
             ("CLR", 3, 4, 1, 1, self._on_clr, "func"),
-            # Row 4
-            ("−", 4, 0, 1, 1, lambda: self._on_binary("-"), "op"),
-            ("7", 4, 1, 1, 1, lambda: self._on_digit("7"), "digit"),
-            ("8", 4, 2, 1, 1, lambda: self._on_digit("8"), "digit"),
-            ("9", 4, 3, 1, 1, lambda: self._on_digit("9"), "digit"),
-            # Row 5
-            ("+", 5, 0, 1, 1, lambda: self._on_binary("+"), "op"),
-            ("4", 5, 1, 1, 1, lambda: self._on_digit("4"), "digit"),
-            ("5", 5, 2, 1, 1, lambda: self._on_digit("5"), "digit"),
-            ("6", 5, 3, 1, 1, lambda: self._on_digit("6"), "digit"),
-            # Row 6
-            ("×", 6, 0, 1, 1, lambda: self._on_binary("*"), "op"),
-            ("1", 6, 1, 1, 1, lambda: self._on_digit("1"), "digit"),
-            ("2", 6, 2, 1, 1, lambda: self._on_digit("2"), "digit"),
-            ("3", 6, 3, 1, 1, lambda: self._on_digit("3"), "digit"),
-            # Row 7
-            ("÷", 7, 0, 1, 1, lambda: self._on_binary("/"), "op"),
-            ("0", 7, 1, 1, 1, lambda: self._on_digit("0"), "digit"),
-            (".", 7, 2, 1, 1, self._on_decimal, "digit"),
-            ("π", 7, 3, 1, 1, self._on_pi, "func"),
+        ]
+
+        bottom_buttons = [
+            # Row 0
+            ("−", 0, 0, 1, 1, lambda: self._on_binary("-"), "op"),
+            ("7", 0, 1, 1, 1, lambda: self._on_digit("7"), "digit"),
+            ("8", 0, 2, 1, 1, lambda: self._on_digit("8"), "digit"),
+            ("9", 0, 3, 1, 1, lambda: self._on_digit("9"), "digit"),
+            # Row 1
+            ("+", 1, 0, 1, 1, lambda: self._on_binary("+"), "op"),
+            ("4", 1, 1, 1, 1, lambda: self._on_digit("4"), "digit"),
+            ("5", 1, 2, 1, 1, lambda: self._on_digit("5"), "digit"),
+            ("6", 1, 3, 1, 1, lambda: self._on_digit("6"), "digit"),
+            # Row 2
+            ("×", 2, 0, 1, 1, lambda: self._on_binary("*"), "op"),
+            ("1", 2, 1, 1, 1, lambda: self._on_digit("1"), "digit"),
+            ("2", 2, 2, 1, 1, lambda: self._on_digit("2"), "digit"),
+            ("3", 2, 3, 1, 1, lambda: self._on_digit("3"), "digit"),
+            # Row 3
+            ("÷", 3, 0, 1, 1, lambda: self._on_binary("/"), "op"),
+            ("0", 3, 1, 1, 1, lambda: self._on_digit("0"), "digit"),
+            (".", 3, 2, 1, 1, self._on_decimal, "digit"),
+            ("π", 3, 3, 1, 1, self._on_pi, "func"),
         ]
 
         styles = {
@@ -161,18 +168,30 @@ class RPNCalculator(QWidget):
             ),
         }
 
-        for text, r, c, rs, cs, handler, style in buttons:
+        for text, r, c, rs, cs, handler, style in top_buttons:
             btn = QPushButton(text)
             btn.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
             btn.setStyleSheet(styles[style])
             btn.setFocusPolicy(Qt.NoFocus)
             btn.clicked.connect(handler)
-            grid.addWidget(btn, r, c, rs, cs)
+            top_grid.addWidget(btn, r, c, rs, cs)
+
+        for text, r, c, rs, cs, handler, style in bottom_buttons:
+            btn = QPushButton(text)
+            btn.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+            btn.setStyleSheet(styles[style])
+            btn.setFocusPolicy(Qt.NoFocus)
+            btn.clicked.connect(handler)
+            bottom_grid.addWidget(btn, r, c, rs, cs)
 
         for i in range(5):
-            grid.setColumnStretch(i, 1)
-        for i in range(8):
-            grid.setRowStretch(i, 1)
+            top_grid.setColumnStretch(i, 1)
+        for i in range(4):
+            top_grid.setRowStretch(i, 1)
+        for i in range(4):
+            bottom_grid.setColumnStretch(i, 1)
+        for i in range(4):
+            bottom_grid.setRowStretch(i, 1)
 
     # ------------------------------------------------------------- stack ops
     def _lift(self):
