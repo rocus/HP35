@@ -184,7 +184,7 @@ class RPNCalculator(QWidget):
                 "QPushButton {"
                 " background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
                 " stop:0 #6e6e6e, stop:0.12 #525252, stop:0.5 #3a3a3a, stop:1 #1a1a1a);"
-                " color: #ffb000; font-size: 14px;"
+                " color: #ffffff; font-size: 14px;"
                 " border: 1px solid #050505; border-top: 2px solid #9a9a9a;"
                 " border-left: 1px solid #7a7a7a; border-bottom: 2px solid #050505;"
                 " border-radius: 6px; padding: 8px; }"
