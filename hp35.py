@@ -83,7 +83,7 @@ class RPNCalculator(QWidget):
         self.display.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
         self.display.setFont(QFont("Monospace", 24, QFont.Bold))
         self.display.setStyleSheet(
-            "color: #ffb000; background: #1a1a1a; padding: 8px; border-radius: 4px;"
+            "color: #ff3b30; background: #1a1a1a; padding: 8px; border-radius: 4px;"
         )
         self.display.setMinimumHeight(64)
         main_layout.addWidget(self.display)
