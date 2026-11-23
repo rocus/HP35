@@ -294,6 +294,8 @@ class RPNCalculator(QWidget):
         elif op == "pow":
             try:
                 result = y ** x
+                if isinstance(result, complex):
+                    result = float("nan")
             except (OverflowError, ValueError):
                 result = float("nan")
         else:
