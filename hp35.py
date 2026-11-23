@@ -102,7 +102,7 @@ class RPNCalculator(QWidget):
             ("log", 0, 1, 1, 1, lambda: self._on_unary("log"), "func"),
             ("ln", 0, 2, 1, 1, lambda: self._on_unary("ln"), "func"),
             ("eˣ", 0, 3, 1, 1, lambda: self._on_unary("exp"), "func"),
-            ("CLx", 0, 4, 1, 1, self._on_clx, "op"),
+            ("CLR", 0, 4, 1, 1, self._on_clr, "op"),
             # Row 1
             ("√x", 1, 0, 1, 1, lambda: self._on_unary("sqrt"), "func"),
             ("arc", 1, 1, 1, 1, self._on_arc, "func"),
@@ -119,7 +119,7 @@ class RPNCalculator(QWidget):
             ("ENTER", 3, 0, 1, 2, self._on_enter, "op"),
             ("CHS", 3, 2, 1, 1, self._on_chs, "op"),
             ("EEX", 3, 3, 1, 1, self._on_eex, "op"),
-            ("CLR", 3, 4, 1, 1, self._on_clr, "op"),
+            ("CLx", 3, 4, 1, 1, self._on_clx, "op"),
         ]
 
         bottom_buttons = [
