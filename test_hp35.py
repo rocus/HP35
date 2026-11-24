@@ -44,14 +44,22 @@ def calc(qapp):
 
 
 def enter_number(calc, text):
-    """Helper: type a number (digits, '.', '-') and press ENTER."""
+    """Helper: type a number (digits, '.', '-') and press ENTER.
+
+    A leading '-' is applied with CHS *after* the digits are typed, since
+    CHS on a non-entering calculator negates the stack's X register rather
+    than the pending entry.
+    """
+    negative = text.startswith("-")
+    if negative:
+        text = text[1:]
     for ch in text:
-        if ch == "-":
-            calc._on_chs()
-        elif ch == ".":
+        if ch == ".":
             calc._on_decimal()
         else:
             calc._on_digit(ch)
+    if negative:
+        calc._on_chs()
     calc._on_enter()
 
 
