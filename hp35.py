@@ -54,7 +54,7 @@ class RPNCalculator(QWidget):
         self.memory = 0.0
 
         self.setWindowTitle("HP-35 RPN Calculator")
-        self.setMinimumSize(420, 640)
+        self.setMinimumSize(336, 512)
         self.setFocusPolicy(Qt.StrongFocus)
         self._build_ui()
         self._update_display()
@@ -62,18 +62,18 @@ class RPNCalculator(QWidget):
     # ------------------------------------------------------------------ UI
     def _build_ui(self):
         main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(12, 12, 12, 12)
-        main_layout.setSpacing(8)
+        main_layout.setContentsMargins(10, 10, 10, 10)
+        main_layout.setSpacing(6)
 
         title = QLabel("HP-35")
         title.setAlignment(Qt.AlignCenter)
-        title.setFont(QFont("Sans", 14, QFont.Bold))
+        title.setFont(QFont("Sans", 11, QFont.Bold))
         title.setStyleSheet("color: #ff3b30;")
         main_layout.addWidget(title)
 
         self.stack_label = QLabel("")
         self.stack_label.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
-        self.stack_label.setFont(QFont("Monospace", 10))
+        self.stack_label.setFont(QFont("Monospace", 8))
         self.stack_label.setStyleSheet(
             "color: #9a9a9a; background: #1a1a1a; padding: 4px; border-radius: 4px;"
         )
@@ -81,19 +81,19 @@ class RPNCalculator(QWidget):
 
         self.display = QLabel("0")
         self.display.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
-        self.display.setFont(QFont("Monospace", 24, QFont.Bold))
+        self.display.setFont(QFont("Monospace", 19, QFont.Bold))
         self.display.setStyleSheet(
             "color: #ff3b30; background: #1a1a1a; padding: 8px; border-radius: 4px;"
         )
-        self.display.setMinimumHeight(64)
+        self.display.setMinimumHeight(51)
         main_layout.addWidget(self.display)
 
         top_grid = QGridLayout()
-        top_grid.setSpacing(6)
+        top_grid.setSpacing(5)
         main_layout.addLayout(top_grid)
 
         bottom_grid = QGridLayout()
-        bottom_grid.setSpacing(6)
+        bottom_grid.setSpacing(5)
         main_layout.addLayout(bottom_grid)
 
         top_buttons = [
@@ -150,10 +150,10 @@ class RPNCalculator(QWidget):
                 "QPushButton {"
                 " background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
                 " stop:0 #6e6e6e, stop:0.12 #525252, stop:0.5 #333333, stop:1 #161616);"
-                " color: #f5f5f5; font-size: 18px;"
+                " color: #f5f5f5; font-size: 14px;"
                 " border: 1px solid #050505; border-top: 2px solid #9a9a9a;"
                 " border-left: 1px solid #7a7a7a; border-bottom: 2px solid #050505;"
-                " border-radius: 6px; padding: 14px; }"
+                " border-radius: 6px; padding: 11px; }"
                 "QPushButton:hover {"
                 " background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
                 " stop:0 #7e7e7e, stop:0.12 #606060, stop:0.5 #3d3d3d, stop:1 #1e1e1e); }"
@@ -167,10 +167,10 @@ class RPNCalculator(QWidget):
                 "QPushButton {"
                 " background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
                 " stop:0 #4a8cc4, stop:0.12 #2f6ea8, stop:0.5 #1f4e79, stop:1 #0f2c44);"
-                " color: #ffffff; font-size: 18px;"
+                " color: #ffffff; font-size: 14px;"
                 " border: 1px solid #071a2a; border-top: 2px solid #6fb0e0;"
                 " border-left: 1px solid #3a7fbd; border-bottom: 2px solid #071a2a;"
-                " border-radius: 6px; padding: 14px; }"
+                " border-radius: 6px; padding: 11px; }"
                 "QPushButton:hover {"
                 " background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
                 " stop:0 #5a9cd4, stop:0.12 #3a7fbd, stop:0.5 #2a6aa0, stop:1 #163a5a); }"
@@ -184,10 +184,10 @@ class RPNCalculator(QWidget):
                 "QPushButton {"
                 " background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
                 " stop:0 #6e6e6e, stop:0.12 #525252, stop:0.5 #3a3a3a, stop:1 #1a1a1a);"
-                " color: #ffffff; font-size: 14px;"
+                " color: #ffffff; font-size: 11px;"
                 " border: 1px solid #050505; border-top: 2px solid #9a9a9a;"
                 " border-left: 1px solid #7a7a7a; border-bottom: 2px solid #050505;"
-                " border-radius: 6px; padding: 8px; }"
+                " border-radius: 6px; padding: 6px; }"
                 "QPushButton:hover {"
                 " background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
                 " stop:0 #7e7e7e, stop:0.12 #606060, stop:0.5 #444444, stop:1 #222222); }"
