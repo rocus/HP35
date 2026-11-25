@@ -199,6 +199,7 @@ class RPNCalculator(QWidget):
             ),
         }
 
+        top_btn_widgets = []
         for text, r, c, rs, cs, handler, style in top_buttons:
             btn = QPushButton(text)
             btn.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
@@ -206,6 +207,11 @@ class RPNCalculator(QWidget):
             btn.setFocusPolicy(Qt.NoFocus)
             btn.clicked.connect(handler)
             top_grid.addWidget(btn, r, c, rs, cs)
+            top_btn_widgets.append(btn)
+
+        max_h = max(b.sizeHint().height() for b in top_btn_widgets)
+        for b in top_btn_widgets:
+            b.setMinimumHeight(max_h)
 
         for text, r, c, rs, cs, handler, style in bottom_buttons:
             btn = QPushButton(text)
