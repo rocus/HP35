@@ -164,6 +164,16 @@ def test_power_negative_base_fractional_exponent_is_nan(calc):
     assert math.isnan(calc.stack[0])
 
 
+def test_power_zero_to_negative_is_nan(calc):
+    # 0 ** -1 raises ZeroDivisionError in Python; the calculator must
+    # degrade to NaN rather than crash.
+    enter_number(calc, "0")
+    calc._on_digit("1")
+    calc._on_chs()
+    calc._on_binary("pow")
+    assert math.isnan(calc.stack[0])
+
+
 def test_binary_op_lifts_on_next_entry(calc):
     enter_number(calc, "2")
     calc._on_digit("3")
