@@ -302,7 +302,7 @@ class RPNCalculator(QWidget):
                 result = y ** x
                 if isinstance(result, complex):
                     result = float("nan")
-            except (OverflowError, ValueError):
+            except (OverflowError, ValueError, ZeroDivisionError):
                 result = float("nan")
         else:
             result = x
