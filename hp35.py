@@ -56,6 +56,8 @@ class RPNCalculator(QWidget):
         self.setWindowTitle("HP-35 RPN Calculator")
         self.setMinimumSize(336, 512)
         self.setFocusPolicy(Qt.StrongFocus)
+        self.setObjectName("main")
+        self.setStyleSheet("#main { background-color: #000000; }")
         self._build_ui()
         self._update_display()
 
